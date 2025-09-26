@@ -1,28 +1,11 @@
 // Основна логіка для Карти Добрих Справ
 
-const goodDeeds = [
-    {
-        name: "Олена",
-        deed: "Подарувала книги місцевій бібліотеці",
-        media: null,
-        comments: [],
-        ratings: []
-    },
-    {
-        name: "Ігор",
-        deed: "Допоміг сусіду з покупками",
-        media: null,
-        comments: [],
-        ratings: []
-    },
-    {
-        name: "Марія",
-        deed: "Погодувала безпритульних тварин",
-        media: null,
-        comments: [],
-        ratings: []
-    }
-];
+let goodDeeds = [];
+
+async function fetchGoodDeeds() {
+    const res = await fetch('http://localhost:3000/api/good-deeds');
+    goodDeeds = await res.json();
+}
 
 function renderGoodDeeds() {
     const list = document.getElementById('good-deeds-list');
@@ -53,15 +36,18 @@ function renderGoodDeeds() {
         `;
     }).join('');
 
-    // Додаємо обробники для форм коментарів
     document.querySelectorAll('.comment-form').forEach(form => {
-        form.addEventListener('submit', function(e) {
+        form.addEventListener('submit', async function(e) {
             e.preventDefault();
             const idx = +form.getAttribute('data-idx');
             const comment = form.comment.value.trim();
             const rating = +form.rating.value;
-            if(comment) goodDeeds[idx].comments.push(comment);
-            if(rating) goodDeeds[idx].ratings.push(rating);
+            await fetch('http://localhost:3000/api/good-deeds/comment', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ idx, comment, rating })
+            });
+            await fetchGoodDeeds();
             renderGoodDeeds();
         });
     });
@@ -80,15 +66,34 @@ showAddBtn.addEventListener('click', () => {
     listSection.style.display = 'none';
 });
 
-showListBtn.addEventListener('click', () => {
+showListBtn.addEventListener('click', async () => {
     showListBtn.classList.add('active');
     showAddBtn.classList.remove('active');
     addSection.style.display = 'none';
     listSection.style.display = '';
+    await fetchGoodDeeds();
     renderGoodDeeds();
 });
 
-document.querySelector('form').addEventListener('submit', function(e) {
+document.querySelector('form').addEventListener('submit', async function(e) {
     e.preventDefault();
-    alert('Дякуємо за вашу добру справу! (Форма ще не підключена до серверу)');
+    const name = this.querySelector('input[placeholder*="ім\'я"]').value.trim();
+    const deed = this.querySelector('input[placeholder*="добру справу"]').value.trim();
+    // media не реалізовано
+    if(name && deed) {
+        await fetch('http://localhost:3000/api/good-deeds', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, deed, media: null, comments: [], ratings: [] })
+        });
+        alert('Дякуємо за вашу добру справу!');
+        this.reset();
+        await fetchGoodDeeds();
+        renderGoodDeeds();
+        // Перемикаємо вкладку на "Переглянути добрі справи"
+        showListBtn.classList.add('active');
+        showAddBtn.classList.remove('active');
+        addSection.style.display = 'none';
+        listSection.style.display = '';
+    }
 });
