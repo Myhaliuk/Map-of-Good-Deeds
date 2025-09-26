@@ -1,0 +1,23 @@
+{
+  "name": "web-design-project",
+  "version": "1.0.0",
+  "description": "Карта Добрих Справ — інтерактивна платформа для натхнення та допомоги.",
+  "main": "src/index.html",
+  "scripts": {
+    "start": "live-server src",
+    "build": "echo 'Build step not defined'"
+  },
+  "keywords": [
+    "web",
+    "design",
+    "html",
+    "css",
+    "javascript"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {
+    "live-server": "^1.2.1"
+  }
+}

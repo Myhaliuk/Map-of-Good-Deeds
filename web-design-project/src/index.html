@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карта Добрих Справ</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <header>
+        <h1>Карта Добрих Справ</h1>
+        <p class="subtitle">Натхнення для кожного: діліться добрими вчинками та надихайте інших!</p>
+        <nav class="tabs">
+            <button id="show-add" class="active">Додати добру справу</button>
+            <button id="show-list">Переглянути добрі справи</button>
+        </nav>
+    </header>
+    <main>
+        <section id="map-section">
+            <h2>Ваша добра справа на карті</h2>
+            <div id="map">[Тут буде інтерактивна карта з позначками добрих справ]</div>
+        </section>
+        <section id="stories-section">
+            <h2>Історії, що надихають</h2>
+            <div id="stories">[Тут з'являться ваші історії, фото та відео]</div>
+        </section>
+        <section id="add-good-deed">
+            <h2>Поділитися добрим вчинком</h2>
+            <form>
+                <input type="text" placeholder="Ваше ім'я або нікнейм" required>
+                <input type="text" placeholder="Коротко про добру справу" required>
+                <input type="file" accept="image/*,video/*">
+                <button type="submit">Поділитися добрим вчинком</button>
+            </form>
+        </section>
+        <section id="list-good-deeds" style="display:none;">
+            <h2>Добрі справи інших користувачів</h2>
+            <div id="good-deeds-list">[Тут буде список добрих справ користувачів]</div>
+        </section>
+    </main>
+    <footer>
+        <p>Разом ми робимо світ кращим! &copy; 2024 Карта Добрих Справ</p>
+    </footer>
+    <script src="scripts/main.js"></script>
+</body>
+</html>
